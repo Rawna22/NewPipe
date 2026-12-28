@@ -2,4 +2,10 @@
 <resources>
     <color name="contrastColor">@color/white</color>
     <color name="defaultIconTint">@color/white</color>
+
+    <!-- YouTube-style main tab bar (dark theme) -->
+    <color name="yt_tab_background_color">#0F0F0F</color>
+    <color name="yt_tab_text_color">#AAAAAA</color>
+    <color name="yt_tab_icon_color">#AAAAAA</color>
+    <color name="yt_tab_indicator_color">#FF0000</color>
 </resources>

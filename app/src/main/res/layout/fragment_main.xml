@@ -10,10 +10,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:background="?attr/colorPrimary"
-        app:tabRippleColor="@color/white"
-        app:tabIconTint="@color/white"
-        app:tabIndicatorColor="@color/white"
+        android:background="@color/yt_tab_background_color"
+        app:tabRippleColor="?attr/colorControlHighlight"
+        app:tabIconTint="@color/yt_tab_icon_color"
+        app:tabIndicatorColor="@color/yt_tab_indicator_color"
+        app:tabTextColor="@color/yt_tab_text_color"
+        app:tabSelectedTextColor="@color/yt_tab_indicator_color"
         app:tabGravity="fill"
         app:tabMinWidth="60dp" />
 
