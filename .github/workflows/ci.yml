@@ -149,24 +149,23 @@ jobs:
           target: default
           arch: x86_64
           profile: pixel_6
+          # NOTE: android-emulator-runner runs every script line as a separate
+          # shell, so no variables carry over between lines. Every line below
+          # is self-contained (hardcoded APK name + package id).
           script: |
             ls -la apk/
-            APK=$(ls apk/*.apk | head -n1)
-            echo "APK: $APK"
-            adb install "$APK"
-            PKG=$(adb shell pm list packages | grep -o 'org\.schabi\.newpipe[^ ]*' | head -n1 | tr -d '\r')
-            echo "PKG: $PKG"
-            adb shell am start -n "$PKG/.MainActivity"
+            adb install apk/app-continuous.apk
+            adb shell am start -n org.schabi.newpipe.continuous.youtubetheme/.MainActivity
             sleep 15
             adb shell screencap -p /sdcard/home-light.png
             adb shell input keyevent 4 || true
             sleep 2
-            adb shell am start -n "$PKG/.RouterActivity" -a android.intent.action.VIEW -d "https://www.youtube.com/feed/trending" || true
+            adb shell am start -n org.schabi.newpipe.continuous.youtubetheme/.RouterActivity -a android.intent.action.VIEW -d "https://www.youtube.com/feed/trending" || true
             sleep 20
             adb shell screencap -p /sdcard/trending-light.png
             adb shell cmd uimode night yes
-            adb shell am force-stop "$PKG"
-            adb shell am start -n "$PKG/.MainActivity"
+            adb shell am force-stop org.schabi.newpipe.continuous.youtubetheme
+            adb shell am start -n org.schabi.newpipe.continuous.youtubetheme/.MainActivity
             sleep 15
             adb shell screencap -p /sdcard/home-dark.png
             mkdir -p screenshots
