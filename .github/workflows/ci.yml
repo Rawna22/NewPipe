@@ -155,17 +155,17 @@ jobs:
           script: |
             ls -la apk/
             adb install apk/app-continuous.apk
-            adb shell am start -n org.schabi.newpipe.continuous.youtubetheme/.MainActivity
+            adb shell am start -n org.schabi.newpipe.continuous.youtubetheme/org.schabi.newpipe.MainActivity
             sleep 15
             adb shell screencap -p /sdcard/home-light.png
             adb shell input keyevent 4 || true
             sleep 2
-            adb shell am start -n org.schabi.newpipe.continuous.youtubetheme/.RouterActivity -a android.intent.action.VIEW -d "https://www.youtube.com/feed/trending" || true
+            adb shell am start -n org.schabi.newpipe.continuous.youtubetheme/org.schabi.newpipe.RouterActivity -a android.intent.action.VIEW -d "https://www.youtube.com/feed/trending" || true
             sleep 20
             adb shell screencap -p /sdcard/trending-light.png
             adb shell cmd uimode night yes
             adb shell am force-stop org.schabi.newpipe.continuous.youtubetheme
-            adb shell am start -n org.schabi.newpipe.continuous.youtubetheme/.MainActivity
+            adb shell am start -n org.schabi.newpipe.continuous.youtubetheme/org.schabi.newpipe.MainActivity
             sleep 15
             adb shell screencap -p /sdcard/home-dark.png
             mkdir -p screenshots
