@@ -155,6 +155,7 @@ jobs:
           script: |
             ls -la apk/
             adb install apk/app-continuous.apk
+            adb shell pm grant org.schabi.newpipe.continuous.youtubetheme android.permission.POST_NOTIFICATIONS || true
             adb shell am start -n org.schabi.newpipe.continuous.youtubetheme/org.schabi.newpipe.MainActivity
             sleep 5
             adb shell screencap -p /sdcard/home-early.png
